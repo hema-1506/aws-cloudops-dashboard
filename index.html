@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWS Cloud Operations Dashboard project demonstrating EC2, Nginx, CloudWatch, automation and security operations.">
+  <title>CloudOps | AWS Operations Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home">
+        <span class="brand-mark">C</span>
+        <span>Cloud<span class="brand-light">Ops</span></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span>⌂</span> Home</a>
+        <a class="nav-link" href="#monitoring"><span>◷</span> Monitoring</a>
+        <a class="nav-link" href="#infrastructure"><span>▦</span> Infrastructure</a>
+        <a class="nav-link" href="#automation"><span>⚙</span> Automation</a>
+        <a class="nav-link" href="#security"><span>⬡</span> Security</a>
+        <a class="nav-link" href="#about"><span>ⓘ</span> About project</a>
+        <a class="nav-link" href="#contact"><span>✉</span> Contact</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="note-icon">☁</div>
+        <strong>AWS learning project</strong>
+        <p>A practical demonstration of cloud monitoring and operations.</p>
+      </div>
+      <div class="sidebar-footer">PROJECT ENVIRONMENT<br><strong>Europe (Ireland) · eu-west-1</strong></div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+          <h1>Cloud Operations Center</h1>
+          <p class="muted">A simple view of your AWS web server and operational tooling.</p>
+        </div>
+        <span class="environment-pill"><span class="dot"></span> Demo environment</span>
+      </header>
+
+      <section class="welcome-card">
+        <div>
+          <p class="welcome-kicker">AWS CLOUD PROJECT</p>
+          <h2>Monitor. Automate. Secure.</h2>
+          <p>Explore the infrastructure, monitoring, log collection and recovery processes configured for this project.</p>
+          <a class="primary-button" href="#infrastructure">Explore infrastructure <span>→</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="cloud-shape">☁</div>
+          <div class="server-stack"><i></i><i></i><i></i></div>
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        </div>
+      </section>
+
+      <section class="section-block" id="monitoring">
+        <div class="section-heading">
+          <div><p class="eyebrow">OBSERVABILITY</p><h2>Monitoring overview</h2></div>
+          <span class="small-tag">Project configuration</span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue">▣</span><span class="status-chip">Configured</span></div>
+            <p class="metric-title">EC2 instance</p><h3>Web server</h3><p class="metric-description">Linux virtual machine hosting the Nginx website.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon purple">◷</span><span class="status-chip">Configured</span></div>
+            <p class="metric-title">CloudWatch</p><h3>CPU alarm</h3><p class="metric-description">High CPU alarm configured with a 70% threshold.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon green">≋</span><span class="status-chip">Verified</span></div>
+            <p class="metric-title">Log collection</p><h3>Nginx logs</h3><p class="metric-description">Access and error logs forwarded to CloudWatch Logs.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon orange">✉</span><span class="status-chip">Created</span></div>
+            <p class="metric-title">Notifications</p><h3>SNS topic</h3><p class="metric-description">Topic created for CloudWatch alarm notifications.</p>
+          </article>
+        </div>
+        <p class="disclaimer">These are project configuration summaries, not live AWS health readings. Confirm current service and alarm states in the AWS Console.</p>
+      </section>
+
+      <section class="section-block" id="infrastructure">
+        <div class="section-heading"><div><p class="eyebrow">AWS RESOURCES</p><h2>Infrastructure</h2></div></div>
+        <div class="content-grid">
+          <article class="panel infrastructure-panel">
+            <div class="panel-heading"><div><span class="panel-icon">☁</span><strong>Deployment components</strong></div><span class="small-tag">eu-west-1</span></div>
+            <div class="resource-row"><span class="resource-symbol">▣</span><div><strong>Amazon EC2</strong><small>Compute instance hosting the website</small></div><span class="resource-type">Compute</span></div>
+            <div class="resource-row"><span class="resource-symbol">◉</span><div><strong>Nginx</strong><small>Web server serving the dashboard</small></div><span class="resource-type">Web</span></div>
+            <div class="resource-row"><span class="resource-symbol">◷</span><div><strong>Amazon CloudWatch</strong><small>Metrics, alarms and log monitoring</small></div><span class="resource-type">Monitor</span></div>
+            <div class="resource-row"><span class="resource-symbol">≋</span><div><strong>CloudWatch Agent</strong><small>Collects Nginx access and error logs</small></div><span class="resource-type">Agent</span></div>
+            <div class="resource-row"><span class="resource-symbol">⬡</span><div><strong>AWS IAM</strong><small>EC2 role and service permissions</small></div><span class="resource-type">Identity</span></div>
+          </article>
+          <article class="panel architecture-panel">
+            <div class="panel-heading"><strong>High-level architecture</strong><span class="small-tag">Request flow</span></div>
+            <div class="architecture-flow">
+              <div class="architecture-node"><span>◎</span><strong>Visitor</strong><small>Web browser</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="architecture-node"><span>▣</span><strong>Amazon EC2</strong><small>Nginx web server</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="architecture-node highlight-node"><span>◷</span><strong>CloudWatch</strong><small>Metrics, alarms and logs</small></div>
+            </div>
+            <p class="architecture-caption">The EC2 instance serves the website. CloudWatch receives configured metrics and logs for operational visibility.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="automation">
+        <div class="section-heading"><div><p class="eyebrow">OPERATIONS</p><h2>Automation and health checks</h2></div></div>
+        <article class="panel automation-panel">
+          <div class="script-icon">⌘</div>
+          <div class="script-copy"><h3>Week 4 health-check script</h3><p><code>/usr/local/bin/week4-health-check.sh</code></p><p>Checks local website availability, reports root filesystem usage and validates the Nginx service. If Nginx is stopped, the script attempts to restart it.</p></div>
+          <span class="small-tag">Bash</span>
+        </article>
+        <div class="process-grid">
+          <div class="process-step"><span>01</span><strong>Check HTTP</strong><small>Tests the local website endpoint.</small></div>
+          <div class="process-step"><span>02</span><strong>Check disk</strong><small>Reports filesystem capacity.</small></div>
+          <div class="process-step"><span>03</span><strong>Check Nginx</strong><small>Validates service and attempts recovery.</small></div>
+        </div>
+      </section>
+
+      <section class="section-block" id="security">
+        <div class="section-heading"><div><p class="eyebrow">PROTECTION</p><h2>Security practices</h2></div></div>
+        <div class="security-grid">
+          <article class="security-card"><span class="security-icon">⬡</span><h3>IAM role</h3><p>An EC2 instance role provides permissions needed by the CloudWatch Agent. Avoid storing access keys on the server.</p></article>
+          <article class="security-card"><span class="security-icon">▤</span><h3>Security group</h3><p>Allow only the inbound ports required for the website and administration approach. Review rules regularly.</p></article>
+          <article class="security-card"><span class="security-icon">◷</span><h3>Audit and monitoring</h3><p>Use metrics, alarms and log records to help identify operational issues and investigate incidents.</p></article>
+        </div>
+      </section>
+
+      <section class="section-block" id="about">
+        <div class="section-heading"><div><p class="eyebrow">PROJECT INFORMATION</p><h2>About this project</h2></div></div>
+        <article class="panel about-panel">
+          <h3>Cloud Monitoring, Automation and Security Operations</h3>
+          <p>This learning project demonstrates how to host a website on Amazon EC2, monitor infrastructure with Amazon CloudWatch, collect application logs, automate basic health checks with Bash and apply foundational AWS security practices.</p>
+          <div class="technology-list"><span>AWS EC2</span><span>Nginx</span><span>CloudWatch</span><span>CloudWatch Agent</span><span>IAM</span><span>Bash</span><span>HTML &amp; CSS</span></div>
+        </article>
+      </section>
+
+      <section class="section-block" id="contact">
+        <div class="section-heading"><div><p class="eyebrow">GET IN TOUCH</p><h2>Contact and repository</h2></div></div>
+        <article class="contact-card">
+          <div><h3>Explore the project</h3><p>View the source code, setup notes and project documentation in the GitHub repository.</p></div>
+          <!-- Replace the placeholder URL below with your actual repository URL. -->
+          <a class="primary-button" href="https://github.com/YOUR-USERNAME/YOUR-REPOSITORY" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+        </article>
+      </section>
+
+      <footer class="footer"><span>© 2026 CloudOps AWS Learning Project</span><span>Built with HTML, CSS and Nginx</span></footer>
+    </main>
+  </div>
+</body>
+</html>
